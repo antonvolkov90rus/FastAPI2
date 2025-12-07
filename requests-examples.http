@@ -1,0 +1,94 @@
+@baseUrl = http://localhost:8000/api/v1
+
+# создание пользователя
+POST {{baseUrl}}/user
+Content-Type: application/json
+
+{
+  "name": "user",
+  "email": "user@mail.ru",
+  "password": "12345"
+}
+
+###
+
+# Авторизация
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "user@mail.ru",
+  "password": "12345"
+}
+
+###
+
+# получение информации о пользователе
+GET {{baseUrl}}/user/1
+Content-Type: application/json
+
+###
+
+# обновление пользователя
+PATCH {{baseUrl}}/user/1
+Content-Type: application/json
+x-token: token
+
+{
+  "name": "New name",
+  "password": "StrongPassword"
+}
+
+###
+
+# удаление пользователя
+DELETE {{baseUrl}}/user/1
+Content-Type: application/json
+x-token: token
+
+###
+
+# создание объявления
+POST {{baseUrl}}/advertisement
+Content-Type: application/json
+x-token: token
+
+{
+  "title": "Selling car",
+  "description": "Brand New",
+  "price": 560000
+}
+
+###
+
+# получение информации по объявлению
+GET {{baseUrl}}/advertisement/1
+Content-Type: application/json
+
+###
+
+# обновление объявления
+PATCH {{baseUrl}}/advertisement/1
+Content-Type: application/json
+x-token: token
+
+{
+  "description": "iPhone X, brand-new, some scratches"
+}
+
+###
+
+# удаление объявления
+DELETE {{baseUrl}}/advertisement/1
+Content-Type: application/json
+x-token: token
+
+###
+
+
+# поиск объявления по полям
+GET {{baseUrl}}/advertisement?price=1
+Content-Type: application/json
+
+
+###
